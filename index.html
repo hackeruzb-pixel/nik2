@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jambo — Bloger & Matematik</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:"Poppins",sans-serif}
+    body{background:#0b0b0b;color:#fff;overflow-x:hidden;scroll-behavior:smooth}
+
+    header{
+      width:100%;
+      padding:1rem 5%;
+      position:fixed;top:0;z-index:10;
+      background:rgba(10,10,10,0.8);
+      backdrop-filter:blur(12px);
+      display:flex;justify-content:space-between;align-items:center;
+      border-bottom:1px solid rgba(255,255,255,0.06);
+      animation:fadeIn .9s ease forwards;
+    }
+
+    /* ----- Logo (with correct background-clip usage) ----- */
+    .logo{
+      font-size:1.8rem;font-weight:700;
+      background:linear-gradient(90deg,#ff0080,#7928ca,#2af598);
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent; /* standard fallback */
+      -webkit-text-fill-color:transparent; /* webkit-specific */
+      letter-spacing:1px;
+    }
+
+    nav a{
+      color:#ccc;margin:0 1rem;text-decoration:none;font-weight:500;position:relative;transition:.25s;
+    }
+    nav a::after{
+      content:"";position:absolute;left:0;bottom:-6px;height:2px;width:0;
+      background:linear-gradient(90deg,#ff0080,#7928ca);transition:.25s;
+    }
+    nav a:hover{color:#fff}
+    nav a:hover::after{width:100%}
+
+    .hero{
+      height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(255,0,128,0.06), transparent 60%),
+        radial-gradient(circle at 70% 70%, rgba(42,245,152,0.06), transparent 60%);
+      animation:bgPulse 8s ease-in-out infinite alternate;
+    }
+    @keyframes bgPulse{0%{background-position:0 0}100%{background-position:50px -50px}}
+
+    .hero-content{max-width:720px;padding:2rem;animation:fadeInUp 1.1s ease}
+    @keyframes fadeInUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+
+    .hero h1{
+      font-size:3rem;margin-bottom:.6rem;
+      background:linear-gradient(90deg,#ff0080,#7928ca,#2af598);
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+      -webkit-text-fill-color:transparent;
+    }
+
+    .typewriter{
+      font-size:1.5rem;color:#2af598;border-right:2px solid #2af598;
+      height:40px;white-space:nowrap;overflow:hidden;animation:blink .8s infinite;
+    }
+    @keyframes blink{50%{border-color:transparent}}
+
+    .hero p{color:#aaa;margin-top:1rem;line-height:1.7;font-size:1.05rem}
+    .btn{
+      display:inline-block;margin-top:1.6rem;padding:.9rem 2.2rem;border-radius:30px;
+      font-weight:600;background:linear-gradient(90deg,#ff0080,#7928ca,#2af598);
+      box-shadow:0 0 18px rgba(255,0,128,0.18);color:#fff;text-decoration:none;transition:.25s;
+    }
+    .btn:hover{transform:translateY(-4px);box-shadow:0 0 28px rgba(42,245,152,0.28)}
+
+    section{padding:6rem 5%}
+    h2{
+      text-align:center;font-size:2.05rem;margin-bottom:1.6rem;
+      background:linear-gradient(90deg,#ff0080,#7928ca,#2af598);
+      -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+    }
+
+    .about{max-width:800px;margin:0 auto;color:#bbb;line-height:1.8;text-align:center}
+    .projects{display:flex;flex-wrap:wrap;justify-content:center;gap:1.6rem;padding-top:1.6rem}
+    .card{
+      background:#111;padding:1.6rem;border-radius:12px;width:300px;transition:.35s;box-shadow:0 6px 18px rgba(0,0,0,0.6);
+      position:relative;overflow:hidden;
+    }
+    .card:hover{transform:translateY(-10px);box-shadow:0 18px 40px rgba(121,40,202,0.18)}
+    .card h3{color:#ff0080;margin-bottom:.6rem}
+
+    /* Telegram contact button */
+    .contact{max-width:720px;margin:0 auto;text-align:center;color:#bbb}
+    .tg-btn{
+      display:inline-flex;align-items:center;gap:.7rem;margin-top:1rem;padding:.9rem 1.8rem;border-radius:999px;
+      background:linear-gradient(90deg,#0088cc,#00c6ff);color:#fff;text-decoration:none;font-weight:600;
+      box-shadow:0 8px 30px rgba(0,136,204,0.15);transition:.2s;
+    }
+    .tg-btn img{width:26px;height:26px;display:block}
+
+    footer{background:#0e0e0e;text-align:center;padding:1.2rem;color:#777;font-size:.95rem}
+
+    @media(max-width:768px){
+      nav{display:none}.hero h1{font-size:2.2rem}.typewriter{font-size:1.1rem}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">Jambo</div>
+    <nav>
+      <a href="#home">Bosh sahifa</a>
+      <a href="#about">Men haqimda</a>
+      <a href="#projects">Ishlarim</a>
+      <a href="#contact">Aloqa</a>
+    </nav>
+  </header>
+
+  <section id="home" class="hero">
+    <div class="hero-content">
+      <h1>Salom! Men Jambo 👋</h1>
+      <div id="typewriter" class="typewriter"></div>
+      <p>Men blog yozishni, matematika muammolarini tahlil qilishni va o‘rganilgan bilimlarni boshqalar bilan baham ko‘rishni yoqtiraman.</p>
+      <a href="#projects" class="btn">Mening ishlarim</a>
+    </div>
+  </section>
+
+  <section id="about">
+    <h2>Men haqimda</h2>
+    <p class="about">Men Jambo — bloger va matematik. Fikr almashish, yangi narsalarni o‘rganish va odamlarni ilhomlantirishni yaxshi ko‘raman. Maqsadim — o‘z bilimim bilan foyda keltirish, ilhom berish va o‘qitish.</p>
+  </section>
+
+  <section id="projects">
+    <h2>Mening loyihalarim</h2>
+    <div class="projects">
+      <div class="card"><h3>Blog Sayt</h3><p>O‘quvchilar uchun motivatsion maqolalar joylashgan blog platformasi.</p></div>
+      <div class="card"><h3>Matematika Kursi</h3><p>Interaktiv matematik misollar va darslar uchun sayt.</p></div>
+      <div class="card"><h3>Telegram Kanal</h3><p>Ilmiy va ijtimoiy mavzulardagi postlar — @JamboBlog kanalida.</p></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Aloqa</h2>
+    <div class="contact">
+      <p>Menga Telegram orqali yozing 👇</p>
+      <a class="tg-btn" href="https://t.me/+998778780736" target="_blank" rel="noopener">
+        <img src="https://cdn-icons-png.flaticon.com/512/2111/2111646.png" alt="tg"> Telegramda yozish
+      </a>
+    </div>
+  </section>
+
+  <footer>© 2025 Jambo — Bloger & Matematik</footer>
+
+  <script>
+    // Typewriter
+    const el = document.getElementById('typewriter');
+    const texts = ['Bloger ✍️','Matematik 🧮','Ilhom beruvchi ✨'];
+    let i=0,j=0,del=false;
+    function type(){
+      const cur=texts[i];
+      el.textContent=cur.substring(0,j);
+      if(!del && j<cur.length) j++;
+      else if(del && j>0) j--;
+      else if(!del && j===cur.length){ del=true; setTimeout(type,1000); return;}
+      else { del=false; i=(i+1)%texts.length; }
+      setTimeout(type, del?60:100);
+    }
+    type();
+  </script>
+</body>
+</html>
